@@ -187,7 +187,7 @@ A 30-second slide walkthrough of this guide is available at `docs/autogen-sdlc-j
 
 ## 9. Live console footage
 
-`evidence/videos/autogen-live-console-footage.mp4` is a 12.2 s MP4 encoded from 60 real desktop frames captured while a live PowerShell console executed the AutoGen Todo API SDLC run (pytest, approval gate, four-agent events, run service, Todo API). This is genuine console footage, not a slide deck. It is attached to `evidence/runs/sdlc-audit-rich/videos/`.
+`evidence/videos/autogen-live-sdlc-console.mp4` is a 73.75 s MP4 encoded from 294 real window captures of a live PowerShell console executing the full AutoGen Todo API SDLC evidence run: STEP 1 four-agent workflow + approval gate, STEP 2 pytest (46 passed), STEP 3 execution service and Todo API, STEP 4 Langfuse live trace, STEP 5 e2e browser journey recording. Attached to `evidence/runs/live-sdlc-console/videos/` and `evidence/runs/sdlc-audit-rich/videos/`.
 
 ## 9. E2E / Allure / Video artifacts
 

@@ -1,0 +1,34 @@
+{
+  "run_id": "live-sdlc-console",
+  "status": "completed",
+  "files": {
+    "run.json": {
+      "sha256": "4366a9122d97bc632b2b21f91af63d164af187f2a7e19dd519d4c5bd9833ab31",
+      "bytes": 60
+    },
+    "events.jsonl": {
+      "sha256": "8f562058b68bb4f6fdf004242d0183714971ef743cf66d9827c5bc103942edf3",
+      "bytes": 4262
+    },
+    "execution-summary.json": {
+      "sha256": "c334d7527fc0e52f96610f24c9548ba6af5255e635a4a1ae810a7a042c20abb7",
+      "bytes": 43
+    },
+    "agents/conversations.json": {
+      "sha256": "a4ac1cd7a28d122fcf80d3e1e81ac39f6986a4470ad3a2669be5ff569119f3f5",
+      "bytes": 574
+    },
+    "videos/autogen-live-sdlc-console.mp4": {
+      "sha256": "a5b8bdaa9013af043b098951308b35ed96944c9a8bdfcc6e57ef64c88ea568d7",
+      "bytes": 658094
+    }
+  },
+  "dirs": [
+    "agents",
+    "observability",
+    "tests",
+    "screenshots",
+    "videos",
+    "artifacts"
+  ]
+}
