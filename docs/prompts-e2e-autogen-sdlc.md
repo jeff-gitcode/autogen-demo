@@ -104,3 +104,15 @@ Return a final checklist: tests passed, videos, Allure HTML, docs updated, commi
 - **Video:** `video: 'on'` is the correct e2e mode for a complete recording; `retain-on-failure` records only failures. Videos are unredacted.
 - **LLM:** the e2e suite uses `--gateway none`; agent steps would require a model login/API key, which the user has not chosen. Prompt 3 deliberately mocks the agent path.
 - **Orca:** the requested tab could not be inspected because the Orca runtime was not running; these prompts do not depend on Orca state.
+
+---
+
+## Execution record (Prompt 6, final run)
+
+- `npx e2e doctor`: node/config/browser OK; no model configured (intended: all suite tests are locators/API only).
+- Full journey suite against the FastAPI app: **12/12 tests passed** (4 files).
+- Pytest: **25 passed**.
+- Allure: **12 cases passed**; `allure-report/index.html` generated; 12 videos + 12 traces attached (24 attachment files); all attachment sources verified present.
+- Docker: build and container runtime verified (`/health` 200, `/api/todos` 200/401, safe 502 from `/agent/ask` without a real key).
+- Live tool call: `opencode run -m opencode-go/hy4-flash --auto` performed a real GET of `/api/todos` with the API key and returned correct structured data/answer (confirmed by app access log). AutoGen's direct OpenAI-compatible `hy4-flash` endpoint remains unverified because no plain `/v1` gateway is exposed here.
+- Documentation: README and `docs/user-journey.md` reflect the above; generated artifacts are gitignored.
