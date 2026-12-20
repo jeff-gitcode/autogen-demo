@@ -1,0 +1,144 @@
+# Todo AutoGen read-only proof of concept
+
+A complete **learning POC**, not a production service. One AutoGen `AssistantAgent` uses exactly one read-only `get_todos()` tool. That tool calls an HTTP GET API. FastAPI serves both the mock Todo API and the agent endpoint.
+
+> **Lifecycle warning:** Microsoft archived AutoGen in November 2026. It is no longer supported or maintained. For new production applications, use Microsoft Agent Framework instead. This POC intentionally demonstrates AutoGen as requested.
+
+## Project files
+
+- `requirements.md`, `architecture.md`, `implementation-plan.md`: design documents written before implementation
+- `docs/user-journey.md`: guide to using AutoGen across an application SDLC (patterns, guardrails, verified APIs)
+- `app/main.py`: GET `/api/todos` and `/internal/todos`, POST `/agent/ask`, auth, health
+- `app/agent.py`: one agent, one tool, timeout, tool-call checks, token telemetry
+- `app/tools.py`: the single read-only `get_todos()` tool and authoritative result capture
+- `app/todo_client.py`: HTTP-only read interface, response validation, timeout
+- `app/models.py`: request and response schemas
+- `app/settings.py`: env-based configuration
+- `tests/`: service, tool, agent (mocked LLM), API and integration tests
+
+## Install and run (Python 3.11+)
+
+```sh
+python -m venv .venv
+source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -e '.[test]'
+cp .env.example .env        # Windows: copy .env.example .env
+# Edit .env; set OPENAI_API_KEY to a real key
+uvicorn app.main:app --reload
+```
+
+Open http://localhost:8000/docs . Keep everything bound to localhost; demo tokens are not for internet exposure.
+
+## Test GET endpoint without an LLM
+
+```sh
+curl -H 'X-API-Key: local-demo-secret' http://127.0.0.1:8000/api/todos
+```
+
+Response (200):
+
+```json
+[
+  {"id": 1, "title": "Learn AutoGen", "completed": false},
+  {"id": 2, "title": "Build Todo GET API", "completed": true},
+  {"id": 3, "title": "Write tests", "completed": false}
+]
+```
+
+`/internal/todos` is the same read-only handler and is what the tool calls over HTTP by default.
+
+## Test AutoGen through POST endpoint (requires OpenAI key and a tool-calling model)
+
+```sh
+curl -X POST http://127.0.0.1:8000/agent/ask \
+  -H 'Content-Type: application/json' \
+  -H 'X-API-Key: local-demo-secret' \
+  -d '{"message":"Which Todos are incomplete?"}'
+```
+
+Example *shape* of response (text/tokens vary by model):
+
+```json
+{
+  "answer": "Learn AutoGen and Write tests are incomplete.",
+  "todos": [
+    {"id": 1, "title": "Learn AutoGen", "completed": false},
+    {"id": 3, "title": "Write tests", "completed": false}
+  ],
+  "tool_called": true,
+  "usage": {"prompt_tokens": 0, "completion_tokens": 0}
+}
+```
+
+Note: Tool-sourced `todos` is authoritative, but the LLM-written `answer` can still be inaccurate. For critical logic filter `todos` in your application instead of trusting the text.
+
+## Automated tests
+
+```sh
+pytest -q
+```
+
+Automated tests do **not** use OpenAI or the network. They cover:
+
+- Todo service: auth header, schema parsing, 500 errors, invalid payloads and timeouts.
+- Todo tool: delegation, empty lists, failure propagation and read-only surface.
+- Agent with mocked LLM: tool invocation, tool-sourced structured data, empty list, missing tool call, timeout and missing API key.
+- API endpoints: health, auth (401), input validation (422), mocked agent success/failure and safe 502 errors.
+- Integration: mock Todo API through the tool path, upstream failures, `/api/todos` schema and absence of write routes.
+
+A live OpenAI tool-calling run must be tested separately after configuring a key.
+
+## End-to-end tests (e2e)
+
+The project is set up for [e2e](https://e2e.com/docs) (locators-only, no model/API key needed for these tests). Node.js 24.8+ or 22.22+ is required.
+
+```sh
+npm install
+# In one terminal, start the app:
+APP_API_KEY=local-demo-secret .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 3000
+# In another terminal:
+APP_URL=http://127.0.0.1:3000 npm run test:e2e
+```
+
+`e2e.config.ts` uses the web engine with `APP_URL` (default `http://localhost:3000`). The generated skill is in `.agents/skills/e2e/`, with an `AGENTS.md` pointer. Tests:
+
+- `tests/example.e2e.ts`: the app opens (no model call).
+- `tests/todos-api.e2e.ts`: `GET /api/todos` returns the seeded todos; missing API key returns 401.
+
+Verified: `npx e2e doctor` passes (node/config/browser; no model configured, which is fine for model-less tests) and all 3 e2e tests pass against the local FastAPI app. No login/API key was configured because this setup uses locators and HTTP assertions only.
+
+## Docker (optional)
+
+```sh
+docker build -t todo-autogen-poc .
+docker run --rm -p 127.0.0.1:8000:8000 --env-file .env -e TODO_API_URL=http://127.0.0.1:8000 todo-autogen-poc
+```
+
+**Docker note:** The container cannot access itself via `127.0.0.1` to reach the API bound to its host interface. For Docker, use a separate Todo API container/service and set `TODO_API_URL` to its network hostname; or run the process with host networking on a compatible local Linux setup. The Docker command above is suitable only for starting the server and testing `/api/todos`, not for successful `/agent/ask` calls. A host-side Python run is the standard end-to-end path in this POC.
+
+## Adapting to an existing Todo service
+
+Change `TODO_API_URL` and `TODO_API_KEY` to point to a route that implements GET `/internal/todos`. In `app/todo_client.py`, modify the path and response mapping if needed. Never forward the user's free-form text to an unchecked URL. For authenticated production APIs, replace demonstration static API-key authentication with real identity/access control and per-user authorization.
+
+## Safety, limitations, acceptance criteria
+
+- Tool is read-only; no POST/PATCH/DELETE capability is registered with the agent.
+- The `/agent/ask` and Todo routes are protected with demonstration `X-API-Key` authentication.
+- Bounded prompt size, HTTP timeout, agent timeout, and a maximum of one tool iteration.
+- Captured `todos` are returned separately from generated natural-language text.
+- Basic logging captures duration and token counts. Logs omit Todo content.
+- No retries on non-idempotent calls (only GET is used); no database, persistence, rate limiting or user-scoped Todo identity.
+- Before public deployment: implement TLS, proper user auth, quotas, rate limiting, monitoring, health checks of dependencies, secret manager, threat tests and dependency/security review.
+- Live LLM run is **not** tested by the provided automated tests and may incur API cost.
+
+### Verified vs unverified
+
+- **Verified:** 25 automated tests pass; FastAPI routes, validation, auth, mocked agent flow, tool capture, mock API integration, error paths and read-only enforcement are covered.
+- **Unverified:** live OpenAI-compatible tool-calling run (needs a real API key/model), Docker runtime, and any production-behaviour claims. These require manual execution in a configured environment.
+
+## References
+
+- https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/quickstart.html
+- https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tutorial/agents.html
+- https://github.com/microsoft/autogen
+- https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/
