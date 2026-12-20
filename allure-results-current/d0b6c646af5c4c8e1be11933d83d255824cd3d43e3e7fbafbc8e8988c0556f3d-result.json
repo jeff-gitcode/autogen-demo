@@ -1,0 +1,43 @@
+{
+  "uuid": "d0b6c646af5c4c8e1be11933d83d255824cd3d43e3e7fbafbc8e8988c0556f3d",
+  "historyId": "tests/autogen-evidence-journey.e2e.ts::AutoGen%20evidence%20user%20journey::records%20the%20live%20agent%20evidence%20dashboard",
+  "testCaseId": "tests/autogen-evidence-journey.e2e.ts::AutoGen%20evidence%20user%20journey::records%20the%20live%20agent%20evidence%20dashboard",
+  "name": "AutoGen evidence user journey > records the live agent evidence dashboard",
+  "fullName": "tests/autogen-evidence-journey.e2e.ts::AutoGen evidence user journey > records the live agent evidence dashboard",
+  "status": "passed",
+  "stage": "finished",
+  "start": 1797757306881,
+  "stop": 1797757308702,
+  "description": "Target: web · file: tests/autogen-evidence-journey.e2e.ts",
+  "labels": [
+    {
+      "name": "suite",
+      "value": "tests/autogen-evidence-journey.e2e.ts"
+    },
+    {
+      "name": "framework",
+      "value": "e2e"
+    },
+    {
+      "name": "language",
+      "value": "TypeScript"
+    },
+    {
+      "name": "target",
+      "value": "web"
+    }
+  ],
+  "links": [],
+  "attachments": [
+    {
+      "name": "e2e trace",
+      "type": "text/markdown",
+      "source": "trace-d0b6c646.md"
+    },
+    {
+      "name": "video video.webm",
+      "type": "video/webm",
+      "source": "video-d0b6c646.webm"
+    }
+  ]
+}

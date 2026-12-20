@@ -115,6 +115,10 @@ APP_URL=http://127.0.0.1:3000 npm run test:e2e
 
 Verified: `npx e2e doctor` passes (node/config/browser; no model configured, which is fine for model-less tests) and all 3 e2e tests pass against the local FastAPI app. No login/API key was configured because this setup uses locators and HTTP assertions only.
 
+### Latest e2e journey clip report
+
+`tests/autogen-evidence-journey.e2e.ts` records a real e2e clip of the AutoGen evidence dashboard (run selection, conversations, timeline, observability, test and video evidence tabs). `./scripts-generate-allure3-current.sh` builds a clean Allure 3 report from only the latest passing journey result, and `./scripts-serve-allure.sh <port> allure-report3` serves it.
+
 ### Allure 3 report (current)
 
 Allure 3 is installed at `/home/jeffl/.local/allure3` (`allure@3.34.1`, Node 22+). Generate and serve the v3 report:
