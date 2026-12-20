@@ -23,4 +23,4 @@ async def test_workflow_emits_events_and_stops_on_tester():
     result = await wf.run("build feature", runner=fake_run)
     assert len(result.messages) == 3
     types = [e.event_type for e in wf.events]
-    assert types == ["approval", "run_start", "run_complete"]
+    assert types == ["approval", "run_start", "run_completed"]

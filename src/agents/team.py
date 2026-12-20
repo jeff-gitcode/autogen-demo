@@ -9,6 +9,7 @@ from autogen_agentchat.teams import RoundRobinGroupChat
 from autogen_ext.models.replay import ReplayChatCompletionClient
 
 from src.evidence.schema import ExecutionEvent
+from src.orchestration.runner import StreamCapture
 
 AgentFactory = Callable[[str], AssistantAgent]
 
@@ -57,6 +58,11 @@ class SDLCWorkflow:
             raise PermissionError("human approval required before workflow execution")
         if runner is None:
             runner = self.team.run
+        if runner is None and hasattr(self.team, "run_stream"):
+            capture = StreamCapture(self.run_id)
+            self.events = await capture.capture(self.team.run_stream(task=task))
+            self.conversations = capture.conversations
+            return SimpleNamespace(messages=[e.model_dump() for e in capture.events])
         result = await runner(task=task)
-        self._emit("system", "run_complete", "ok", messages=len(getattr(result, "messages", [])))
+        self._emit("system", "run_completed", "ok", messages=len(getattr(result, "messages", [])))
         return result

@@ -42,6 +42,11 @@ async def create_run(req: RunRequest, background: BackgroundTasks) -> dict:
             await wf.run(req.task)
             store.append(wf.events)
             (run_dir / "run.json").write_text(wf.model_dump_json() if hasattr(wf, "model_dump_json") else '{"run_id":"'+run_id+'"}')
+            (run_dir / "agents").mkdir(exist_ok=True)
+            if hasattr(wf, "conversations"):
+                (run_dir / "agents" / "conversations.json").write_text(
+                    __import__('json').dumps(wf.conversations, indent=2), encoding="utf-8"
+                )
             (run_dir / "execution-summary.json").write_text(
                 '{"events": %d, "status": "completed"}' % len(wf.events)
             )

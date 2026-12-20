@@ -1,6 +1,6 @@
 # AutoGen Evidence & Visualization POC — Persistent Progress
 
-Current checkpoint: 4 — Reconciled with full source doc; modular orchestration + SSE + tests endpoint added.
+Current checkpoint: 5 — Real AutoGen run_stream capture mapped to normalized events.
 
 Completed:
 - Inspected repository: existing AutoGen Todo POC (0.7.5), e2e/Allure setup, GitNexus index.
@@ -21,3 +21,5 @@ Completed T03–T05: scaffolded `src/`, deterministic Todo API, event schema/JSO
 Completed T06–T11: four-agent workflow with approval gate, FastAPI run service, JSONL/SQLite store, evidence manifest/ZIP export, Streamlit dashboard, OpenTelemetry tracer. Full suite: 32 passed. Langfuse live export unverified (no credentials).
 
 Reconciliation committed (`e232c0b`). Added modular orchestration (`approvals.py`, `termination.py`), observability event taxonomy, compatibility re-exports, SSE `/runs/{id}/stream`, `/runs/{id}/tests`, unified `src/api/main.py`. Full suite: 36 passed.
+
+Added `StreamCapture` over `team.run_stream()` mapping TextMessage/ToolCall/Handoff/TaskResult to normalized event types; persists `agents/conversations.json`. Full suite: 37 passed.
