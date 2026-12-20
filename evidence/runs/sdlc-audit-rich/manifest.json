@@ -1,0 +1,34 @@
+{
+  "run_id": "sdlc-audit-rich",
+  "status": "completed",
+  "files": {
+    "run.json": {
+      "sha256": "9c395b9e7af0af55eec66aca7bcd68392086f2b9b437e60066c7d5a581c3f94d",
+      "bytes": 103
+    },
+    "events.jsonl": {
+      "sha256": "5318451b44ae474309d59ad8ce54181f776319a264bf995baff9903b1a62fb90",
+      "bytes": 4313
+    },
+    "execution-summary.json": {
+      "sha256": "e787b0242b62c93473b2b75e1fa99ac7428e097e8435f555b3ede923eadc38b4",
+      "bytes": 89
+    },
+    "agents/conversations.json": {
+      "sha256": "2e1e683d1d8506107bd39934af1882cc874b63d8d771ff8cc497f5d66caa1a22",
+      "bytes": 639
+    },
+    "videos/e2e-sdlc-audit-journey.webm": {
+      "sha256": "0171777183d088dc5b5db61c185b6f05e2187fb71a23a9846f6c20ca3fad3d95",
+      "bytes": 877396
+    }
+  },
+  "dirs": [
+    "agents",
+    "observability",
+    "tests",
+    "screenshots",
+    "videos",
+    "artifacts"
+  ]
+}

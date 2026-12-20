@@ -15,6 +15,14 @@ from src.evidence.schema import ExecutionEvent
 from src.observability.event_schema import EVENT_TYPES
 
 
+def _ser(c):
+    if hasattr(c, "model_dump"):
+        return c.model_dump(mode="json")
+    if hasattr(c, "__dict__"):
+        return vars(c)
+    return str(c)
+
+
 class StreamCapture:
     def __init__(self, run_id: str):
         self.run_id = run_id
@@ -46,9 +54,9 @@ class StreamCapture:
                 self.emit("agent_message", source, content=getattr(message, "content", ""))
                 self.conversations.append({"agent": source, "content": getattr(message, "content", "")})
             elif isinstance(message, ToolCallRequestEvent):
-                self.emit("tool_started", source, calls=[c.model_dump(mode="json") for c in message.content])
+                self.emit("tool_started", source, calls=[_ser(c) for c in message.content])
             elif isinstance(message, ToolCallExecutionEvent):
-                self.emit("tool_completed", source, results=[c.model_dump(mode="json") for c in message.content])
+                self.emit("tool_completed", source, results=[_ser(c) for c in message.content])
             elif isinstance(message, HandoffMessage):
                 self.emit("agent_message", source, handoff_to=message.target)
             else:
