@@ -198,3 +198,11 @@ The AutoGen SDLC guide is verified in this repo with an e2e journey suite:
 - Videos: `.e2e/results/<test>/attempt-1/video/video.webm` (one per attempt).
 - Allure results: `allure-results/<id>-result.json` plus attached traces/videos; regenerate HTML with `./scripts-generate-allure.sh` → `allure-report/index.html`.
 - Verified: 12/12 e2e tests passed, 12 Allure cases passed, 25 Pytest tests passed; Docker build and container runtime verified (`/health`, `/api/todos` 200/401, safe 502 from `/agent/ask` without a real key). Live tool calling was verified with OpenCode Go `hy4-flash` via `opencode run`: the model fetched `/api/todos` over HTTP with the API key and returned the correct structured list and answer (confirmed by the app access log). AutoGen's direct OpenAI-compatible client against that gateway remains unverified because no plain `/v1` endpoint is exposed here.
+
+
+## 10. Langfuse live trace footage (AutoGen SDLC)
+
+- Real Langfuse trace for the AutoGen run: `bf82ee2f2aaca4ad9f4caf6d4834a2ad` (`AutoGen Todo API SDLC` root agent span, per-agent generation spans `planner/developer/reviewer agent_message`, and tool spans `tool: pytest suite`, `tool: GET /todos`).
+- Live footage clip of the Langfuse trace UI: `evidence/runs/real-autogen-sdlc/videos/langfuse-trace-footage.webm` (22.3 s; Tree / Timeline / Graph views and a tool span inspected).
+- Reference: `evidence/runs/real-autogen-sdlc/observability/trace-reference.json`.
+- Allure 3 report includes 46 pytest AutoGen-SDLC verification tests + 3 Playwright visual-evidence tests = 49 passed.
