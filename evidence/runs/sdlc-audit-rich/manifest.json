@@ -18,6 +18,10 @@
       "sha256": "2e1e683d1d8506107bd39934af1882cc874b63d8d771ff8cc497f5d66caa1a22",
       "bytes": 639
     },
+    "videos/autogen-live-console-footage.mp4": {
+      "sha256": "6aa87561a90417194b527a410caedc55e849d12c133151eaf4216e550d6a78c5",
+      "bytes": 1097857
+    },
     "videos/autogen-sdlc-full-evidence.mp4": {
       "sha256": "752fed549d386d4318ab6a5ca8e0cf5bb4655aab8e2388085dbab0f3de9652d9",
       "bytes": 359611

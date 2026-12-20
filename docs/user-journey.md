@@ -185,6 +185,10 @@ replay = ReplayChatCompletionClient(["Finding: missing timeout test\nTERMINATE"]
 
 A 30-second slide walkthrough of this guide is available at `docs/autogen-sdlc-journey.mp4`. It covers the seven SDLC phases, the agent patterns and guardrails, and the evidence in this repo. Unlike the e2e test recordings, this video is about using AutoGen across the SDLC.
 
+## 9. Live console footage
+
+`evidence/videos/autogen-live-console-footage.mp4` is a 12.2 s MP4 encoded from 60 real desktop frames captured while a live PowerShell console executed the AutoGen Todo API SDLC run (pytest, approval gate, four-agent events, run service, Todo API). This is genuine console footage, not a slide deck. It is attached to `evidence/runs/sdlc-audit-rich/videos/`.
+
 ## 9. E2E / Allure / Video artifacts
 
 The AutoGen SDLC guide is verified in this repo with an e2e journey suite:
