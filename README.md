@@ -20,6 +20,45 @@ A complete Microsoft **AutoGen AgentChat** proof of concept plus an **evidence &
 | Footage & GIF | `evidence/videos/` | Live evidence clips and `autogen-sdlc-evidence-general.gif` |
 | Design docs | `docs/evidence-poc/`, `requirements.md`, `architecture.md`, `implementation-plan.md`, `docs/user-journey.md` | Architecture, audit, backlog, progress, workflows |
 
+## Architecture
+
+```mermaid
+flowchart LR
+    U[User / client] --> EAPI[Evidence API · FastAPI<br/>src/api/main.py]
+    EAPI --> TODOS[Todo API<br/>GET /todos · src/todo_api]
+    EAPI --> RUNS[Run service<br/>POST /runs · GET /runs/*]
+    RUNS --> WF[AutoGen SDLC team<br/>planner → developer → reviewer → tester]
+    WF --> STREAM[StreamCapture<br/>run_stream → normalized events]
+    STREAM --> STORE[(Event store<br/>events.jsonl + SQLite)]
+    STORE --> DASH[Streamlit evidence dashboard<br/>6 pages]
+    STORE --> MAN[Evidence manifest<br/>SHA-256 + ZIP export]
+    WF -. LLM calls .-> BRIDGE[OpenAI-compatible v1 bridge<br/>/v1/chat/completions]
+    BRIDGE --> OPENCODE[OpenCode Go · hy4-flash]
+    WF -. OTel spans .-> LF[(Langfuse v4<br/>SDK v5 / OTLP)]
+    DASH -. trace link .-> LF
+    PW[Playwright footage tests] --> DASH
+    PW --> SWAG[Swagger UI]
+    PW --> LF
+    PW --> ALLURE[Allure 3 report]
+    E2E[e2e journey suite] --> TODOS
+    CI[GitHub Actions] --> PYTEST[pytest · 46]
+    CI --> PW
+```
+
+| Layer | Component | Responsibility |
+| --- | --- | --- |
+| API | `src/api/main.py`, `service.py`, `events.py` | Todo API, `/runs` endpoints (SSE stream, tests, evidence, export, cancel) |
+| Agent | `src/agents/team.py`, `src/orchestration/` | Four AutoGen agents, approval gates G1–G4, retries, state machine, `run_stream` capture |
+| Model bridge | `src/gateway/opencode_v1.py` | OpenAI-compatible `/v1` adapter backed by `opencode run -m opencode-go/hy4-flash` |
+| Tool | `src/orchestration/sandbox.py`, `app/tools.py` | Read-only `get_todos()`, command/path allowlist |
+| Evidence | `src/evidence/` | Event schema, JSONL + SQLite store, manifest/hash validation, ZIP export |
+| Observability | `src/observability/` | OpenTelemetry spans, Langfuse SDK v5 trace, trace reference |
+| Visualization | `dashboard/streamlit_app.py` | Overview, Conversations, Timeline, LLM Observability, Test Evidence, Video Evidence |
+| POC | `app/` | Read-only Todo `AssistantAgent` (`/api/todos`, `/agent/ask`) |
+| Footage & tests | `playwright/tests/`, `tests/` | 6 Playwright footage tests, 46 pytest tests, 13 e2e tests |
+| Reporting | `allure-report3/` (generated), `scripts/` | Allure 3 report, report/serve helpers |
+| CI | `.github/workflows/evidence-poc.yml` | pytest + Playwright dashboard footage on GitHub Actions |
+
 ## Quick start
 
 Requirements: Python 3.11+, Node.js 22/24 (for Playwright/e2e), Docker (optional), a local Langfuse instance for trace evidence.
