@@ -62,6 +62,42 @@
       "sha256": "0b4a303931aec54a62d8da7372379add344d3833137b3bc88b52ba8583ded2be",
       "bytes": 85610
     },
+    "screenshots/10-footage-overview.png": {
+      "sha256": "a7c0d48f8fd44066015d880828cd737d76b5fc438ef0ab1b6c8ef9c80545e771",
+      "bytes": 56704
+    },
+    "screenshots/11-footage-conversations.png": {
+      "sha256": "69abb405a40c5ef21e79687a5a037d6888bee71bda9c928d95a21886db566081",
+      "bytes": 119953
+    },
+    "screenshots/12-footage-timeline.png": {
+      "sha256": "8ba08e994efb6ba886db081b176269763d7acc8e3cbf7ffa14aed930b2374e95",
+      "bytes": 61502
+    },
+    "screenshots/13-footage-observability.png": {
+      "sha256": "163c0f03f80b50f1dfdd2a98b0c6acd0aa9969128fda416aec7ffb7ad654c8ab",
+      "bytes": 65589
+    },
+    "screenshots/14-footage-tests.png": {
+      "sha256": "c8954ddb5205c3ea6ed9712b941c099dfe6c142a5a7bfb34bd56ff175b8e19df",
+      "bytes": 45230
+    },
+    "screenshots/15-footage-video.png": {
+      "sha256": "a39aa7495b1f3a18290408ec5425e479883f4531c59471549e6dd756d793bdb7",
+      "bytes": 39642
+    },
+    "screenshots/16-footage-langfuse-trace.png": {
+      "sha256": "2902ac101456d989bed11ec5e2730b531a5430e8c568de726b9169455da1b455",
+      "bytes": 79513
+    },
+    "screenshots/17-footage-api-swagger.png": {
+      "sha256": "a03fe80035d2dc5934e9b016b7619e594fd36378683d73f0ff229f7ff10a0990",
+      "bytes": 119481
+    },
+    "screenshots/18-footage-allure-report.png": {
+      "sha256": "6a79bfb4d33f6bdd529e4422f1fbf6dc06536db8e92e88feca8936cc667f40b3",
+      "bytes": 51523
+    },
     "screenshots/api-swagger.png": {
       "sha256": "a03fe80035d2dc5934e9b016b7619e594fd36378683d73f0ff229f7ff10a0990",
       "bytes": 119481
