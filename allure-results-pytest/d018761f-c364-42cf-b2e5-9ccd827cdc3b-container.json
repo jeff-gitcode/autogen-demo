@@ -1,1 +1,0 @@
-{"uuid": "c5c47703-a435-4531-be1d-6a3775990e0f", "children": ["45b751b4-2a49-4f95-94bc-c21f9db279b7"], "befores": [{"name": "_allure_sdlc_labels", "status": "passed", "start": 1797769417445, "stop": 1797769417446}], "afters": [{"name": "_allure_sdlc_labels::<lambda>", "start": 1797769417446}], "start": 1797769417445, "stop": 1797769417446}

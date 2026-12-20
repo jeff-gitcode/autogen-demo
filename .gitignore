@@ -17,3 +17,11 @@ node_modules/
 .e2e/videos/
 allure-results/
 allure-report/
+allure-report3/
+allure-results-*/
+playwright/evidence/
+evidence/videos/live-frames/
+evidence/videos/live-frames2/
+evidence/videos/live-console-full/
+evidence/videos/frames/
+*.egg-info/
