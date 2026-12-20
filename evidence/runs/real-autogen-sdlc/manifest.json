@@ -19,8 +19,8 @@
       "bytes": 2640
     },
     "observability/trace-reference.json": {
-      "sha256": "1ee0023e2c7a55b7fbd23a9658344ee7416096208acb5aaddd6d7f1c04f88339",
-      "bytes": 304
+      "sha256": "cf8033747412fbea234958e1a6ce2e04c3bb6a50cc768e2d0d72e136f5f05960",
+      "bytes": 438
     },
     "tests/pytest-output.txt": {
       "sha256": "d6d2ce901e719ccb25306849f366c43f30c879fa1332e6ceb82c9abd484a5fa2",
@@ -98,6 +98,26 @@
       "sha256": "6a79bfb4d33f6bdd529e4422f1fbf6dc06536db8e92e88feca8936cc667f40b3",
       "bytes": 51523
     },
+    "screenshots/20-langfuse-trace-overview.png": {
+      "sha256": "66d475f382c92de17150d98a9cf35db05bc17459dbda91e0cb0bb204ad34093c",
+      "bytes": 83270
+    },
+    "screenshots/21-langfuse-trace-tree.png": {
+      "sha256": "66d475f382c92de17150d98a9cf35db05bc17459dbda91e0cb0bb204ad34093c",
+      "bytes": 83270
+    },
+    "screenshots/22-langfuse-trace-timeline.png": {
+      "sha256": "2a53b04553e206487818b05a21bf897b023cfe697ec6fe899e96aa3b5f970e7f",
+      "bytes": 76713
+    },
+    "screenshots/23-langfuse-trace-graph.png": {
+      "sha256": "0c9801874cc46001f70f2833b9cae88ee3683a1640b697580a1eff7b72596c60",
+      "bytes": 91442
+    },
+    "screenshots/24-langfuse-tool-span.png": {
+      "sha256": "ea2e563d1dfb839feae8c88b9b5271bfd13c93f0020c9e3639e86f27edc5d0d4",
+      "bytes": 91457
+    },
     "screenshots/api-swagger.png": {
       "sha256": "a03fe80035d2dc5934e9b016b7619e594fd36378683d73f0ff229f7ff10a0990",
       "bytes": 119481
@@ -105,6 +125,10 @@
     "screenshots/langfuse-trace.png": {
       "sha256": "0b4a303931aec54a62d8da7372379add344d3833137b3bc88b52ba8583ded2be",
       "bytes": 85610
+    },
+    "videos/langfuse-trace-footage.webm": {
+      "sha256": "e83df74943339db8742e202d72a2c94a62653432daf0c264087884db1373006c",
+      "bytes": 539899
     },
     "videos/playwright-dashboard-journey.webm": {
       "sha256": "2981194b746bb5dafff4fc24a2234bda616e178d68354992c3c829f73873aebe",

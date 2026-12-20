@@ -1,9 +1,17 @@
 {
   "provider": "langfuse",
   "host": "http://127.0.0.1:3000",
-  "trace_id": "7f3d4fbb95f7180d7c38c80fa44312bd",
-  "trace_url": "http://127.0.0.1:3000/project/crewai-demo/traces/7f3d4fbb95f7180d7c38c80fa44312bd",
+  "trace_id": "bf82ee2f2aaca4ad9f4caf6d4834a2ad",
+  "trace_url": "http://127.0.0.1:3000/project/crewai-demo/traces/bf82ee2f2aaca4ad9f4caf6d4834a2ad",
   "run_id": "real-autogen-sdlc",
   "model": "opencode-go/hy4-flash",
-  "auth_check": true
+  "spans": [
+    "AutoGen Todo API SDLC",
+    "planner",
+    "developer",
+    "reviewer",
+    "user",
+    "tool: pytest suite",
+    "tool: GET /todos"
+  ]
 }

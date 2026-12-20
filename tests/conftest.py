@@ -1,4 +1,5 @@
 import pytest
+import allure
 
 from app.settings import Settings
 
@@ -24,3 +25,10 @@ def settings() -> Settings:
 @pytest.fixture
 def auth_headers() -> dict[str, str]:
     return {"X-API-Key": "local-demo-secret"}
+
+
+@pytest.fixture(autouse=True)
+def _allure_sdlc_labels():
+    allure.dynamic.label("run_id", "real-autogen-sdlc")
+    allure.dynamic.label("framework", "autogen-agentchat")
+    allure.dynamic.label("suite", "autogen-sdlc-verification")

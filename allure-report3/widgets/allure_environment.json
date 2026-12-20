@@ -1,1 +1,1 @@
-[]
+[{"name":"run.id","values":["real-autogen-sdlc"]},{"name":"framework","values":["autogen-agentchat 0.7.5"]},{"name":"model","values":["opencode-go/hy4-flash"]},{"name":"langfuse.trace","values":["https://langfuse/7f3d4fbb95f7180d7c38c80fa44312bd"]},{"name":"todo.api","values":["http://127.0.0.1:18304"]}]
