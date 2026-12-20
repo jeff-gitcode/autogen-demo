@@ -18,6 +18,10 @@
       "sha256": "2e1e683d1d8506107bd39934af1882cc874b63d8d771ff8cc497f5d66caa1a22",
       "bytes": 639
     },
+    "videos/autogen-sdlc-full-evidence.mp4": {
+      "sha256": "752fed549d386d4318ab6a5ca8e0cf5bb4655aab8e2388085dbab0f3de9652d9",
+      "bytes": 359611
+    },
     "videos/e2e-sdlc-audit-journey.webm": {
       "sha256": "0171777183d088dc5b5db61c185b6f05e2187fb71a23a9846f6c20ca3fad3d95",
       "bytes": 877396
