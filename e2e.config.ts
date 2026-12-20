@@ -1,7 +1,11 @@
 import type { E2EConfig } from 'e2e';
 import { web } from '@e2e-dev/web';
+import { allureReporter } from './e2e.allure-reporter.js';
 
 export default {
+  video: 'on',
+  trace: 'on',
+  reporters: ['list', allureReporter],
   targets: [{
     engine: web(),
     app: {

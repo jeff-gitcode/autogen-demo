@@ -104,8 +104,24 @@ APP_URL=http://127.0.0.1:3000 npm run test:e2e
 
 - `tests/example.e2e.ts`: the app opens (no model call).
 - `tests/todos-api.e2e.ts`: `GET /api/todos` returns the seeded todos; missing API key returns 401.
+- `tests/agent-journey.e2e.ts`: agent endpoint auth (401), validation (422) and safe 502 without an OpenAI key.
+- `tests/readonly-journey.e2e.ts`: POST/PUT/PATCH/DELETE on Todo routes are unavailable.
+- `tests/example.e2e.ts`: app opens and Swagger docs are reachable.
+- Full journey suite: **12 tests passed**; Allure shows 12 passed cases with 12 videos and 12 traces attached.
 
 Verified: `npx e2e doctor` passes (node/config/browser; no model configured, which is fine for model-less tests) and all 3 e2e tests pass against the local FastAPI app. No login/API key was configured because this setup uses locators and HTTP assertions only.
+
+### Video and Allure report
+
+`e2e.config.ts` sets `video: 'on'` and `trace: 'on'`, so every attempt records a WebM video and a trace page under `.e2e/results/<test>/attempt-1/`. A custom reporter (`e2e.allure-reporter.ts`) converts each finished test into `allure-results/<id>-result.json`, including the trace and video as attachments.
+
+```sh
+# After npm run test:e2e, regenerate the HTML report:
+./scripts-generate-allure.sh
+# Open allure-report/index.html
+```
+
+Verified (third report run): 3 e2e tests passed; Allure shows 3 passed cases with 3 traces and 3 videos attached. In this WSL setup the Allure CLI launcher cannot use the Windows JDK path, so the script invokes `io.qameta.allure.CommandLine` directly with the installed Windows Java. Adjust `JAVA` and `ALLURE_LIB` for other machines (on a normal Linux install with Java on PATH, `npx allure generate allure-results --clean -o allure-report` works).
 
 ## Docker (optional)
 

@@ -179,3 +179,14 @@ replay = ReplayChatCompletionClient(["Finding: missing timeout test\nTERMINATE"]
 - `docs/Production-Style POC Prompt.md` — the prompt that drove this repository's POC
 - `requirements.md` / `architecture.md` / `implementation-plan.md` — example design artifacts an AutoGen SDLC workflow would produce or critique
 - `README.md` — the running POC's setup and verification steps
+
+
+## 9. E2E / Allure / Video artifacts
+
+The AutoGen SDLC guide is verified in this repo with an e2e journey suite:
+- `e2e.config.ts`: web engine, `APP_URL`, `video: 'on'`, `trace: 'on'`, custom Allure reporter.
+- Run: `APP_URL=http://127.0.0.1:<port> npm run test:e2e` with the FastAPI app on that port.
+- Tests: `tests/example.e2e.ts`, `tests/todos-api.e2e.ts`, `tests/agent-journey.e2e.ts`, `tests/readonly-journey.e2e.ts` (12 tests total).
+- Videos: `.e2e/results/<test>/attempt-1/video/video.webm` (one per attempt).
+- Allure results: `allure-results/<id>-result.json` plus attached traces/videos; regenerate HTML with `./scripts-generate-allure.sh` → `allure-report/index.html`.
+- Verified: 12/12 e2e tests passed, 12 Allure cases passed, 25 Pytest tests passed. Live OpenAI tool-calling and Docker remain unverified.
