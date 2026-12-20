@@ -1,0 +1,1 @@
+{"id":"d486f2fe7de9a9c994fa3adbc5cca9cc.d41d8cd98f00b204e9800998ecf8427e","fullName":"tests/agent-journey.e2e.ts::agent endpoint journey > returns a safe 502 without a configured OpenAI key","name":"agent endpoint journey > returns a safe 502 without a configured OpenAI key","status":"passed","testResultsByEnv":{"default":"414b66a8d8cb4862d8be7a5fd6748dc6"}}

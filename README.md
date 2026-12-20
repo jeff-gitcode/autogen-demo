@@ -111,6 +111,18 @@ APP_URL=http://127.0.0.1:3000 npm run test:e2e
 
 Verified: `npx e2e doctor` passes (node/config/browser; no model configured, which is fine for model-less tests) and all 3 e2e tests pass against the local FastAPI app. No login/API key was configured because this setup uses locators and HTTP assertions only.
 
+### Allure 3 report (current)
+
+Allure 3 is installed at `/home/jeffl/.local/allure3` (`allure@3.34.1`, Node 22+). Generate and serve the v3 report:
+
+```sh
+./scripts-generate-allure3.sh          # writes allure-report3/
+./scripts-serve-allure.sh 14123 allure-report3
+# From Windows: http://<WSL-IP>:14123/ (the serve script prints the IP)
+```
+
+The older Allure 2 artifacts remain in `allure-results/`, `allure-report/` and `scripts-generate-allure.sh` for comparison.
+
 ### Video and Allure report
 
 `e2e.config.ts` sets `video: 'on'` and `trace: 'on'`, so every attempt records a WebM video and a trace page under `.e2e/results/<test>/attempt-1/`. A custom reporter (`e2e.allure-reporter.ts`) converts each finished test into `allure-results/<id>-result.json`, including the trace and video as attachments.

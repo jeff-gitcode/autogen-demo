@@ -1,0 +1,1 @@
+{"id":"d214398ee38e87660017ce8b8aa72f98.d41d8cd98f00b204e9800998ecf8427e","fullName":"tests/readonly-journey.e2e.ts::DELETE /api/todos/1 is not available","name":"DELETE /api/todos/1 is not available","status":"passed","testResultsByEnv":{"default":"1433abb90e78d329877238b08dad0af5"}}
