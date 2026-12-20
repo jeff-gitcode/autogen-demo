@@ -118,6 +118,38 @@
       "sha256": "ea2e563d1dfb839feae8c88b9b5271bfd13c93f0020c9e3639e86f27edc5d0d4",
       "bytes": 91457
     },
+    "screenshots/30-api-swagger-overview.png": {
+      "sha256": "a03fe80035d2dc5934e9b016b7619e594fd36378683d73f0ff229f7ff10a0990",
+      "bytes": 119481
+    },
+    "screenshots/31-api-todos-response-200.png": {
+      "sha256": "b2c469547f30edd5c48a78a8e5b9e9b69691d03e36d0c9d33b578b2c50e7cef9",
+      "bytes": 215054
+    },
+    "screenshots/32-autogen-overview.png": {
+      "sha256": "a7c0d48f8fd44066015d880828cd737d76b5fc438ef0ab1b6c8ef9c80545e771",
+      "bytes": 56704
+    },
+    "screenshots/33-autogen-conversations.png": {
+      "sha256": "69abb405a40c5ef21e79687a5a037d6888bee71bda9c928d95a21886db566081",
+      "bytes": 119953
+    },
+    "screenshots/34-autogen-timeline.png": {
+      "sha256": "8ba08e994efb6ba886db081b176269763d7acc8e3cbf7ffa14aed930b2374e95",
+      "bytes": 61502
+    },
+    "screenshots/35-autogen-test-evidence.png": {
+      "sha256": "c8954ddb5205c3ea6ed9712b941c099dfe6c142a5a7bfb34bd56ff175b8e19df",
+      "bytes": 45230
+    },
+    "screenshots/36-allure-overview.png": {
+      "sha256": "0d082e29ea09f0d88904ae2f49a1285ff3e2f32b0a30e3f355733059e245ec03",
+      "bytes": 73173
+    },
+    "screenshots/37-allure-test-detail.png": {
+      "sha256": "38e715ebc2ab0deb5d9ce246a0e9f717b992e52138c4517ccf84813b2ab8ecf2",
+      "bytes": 95557
+    },
     "screenshots/api-swagger.png": {
       "sha256": "a03fe80035d2dc5934e9b016b7619e594fd36378683d73f0ff229f7ff10a0990",
       "bytes": 119481
@@ -125,6 +157,18 @@
     "screenshots/langfuse-trace.png": {
       "sha256": "0b4a303931aec54a62d8da7372379add344d3833137b3bc88b52ba8583ded2be",
       "bytes": 85610
+    },
+    "videos/allure-report-footage.webm": {
+      "sha256": "377405426f1063d0ce44ea9f72a060c507f268a8afba3f590636e699f097119f",
+      "bytes": 382145
+    },
+    "videos/api-swagger-footage.webm": {
+      "sha256": "5360951d34d7421a885b05d7426b7259b1fd281b9851007e8d6403fbe88ab7ce",
+      "bytes": 465097
+    },
+    "videos/autogen-sdlc-dashboard-footage.webm": {
+      "sha256": "b3fb9e8f17e4c3b2d68fd34f47f83f13617c9211b836a50527751c7d5cd779ef",
+      "bytes": 518625
     },
     "videos/langfuse-trace-footage.webm": {
       "sha256": "e83df74943339db8742e202d72a2c94a62653432daf0c264087884db1373006c",
