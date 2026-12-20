@@ -1,7 +1,12 @@
 """Streamlit evidence dashboard (historical replay + live polling)."""
 
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import streamlit as st
 
@@ -9,6 +14,17 @@ BASE = Path(__file__).resolve().parent.parent / "evidence" / "runs"
 
 st.set_page_config(page_title="AutoGen Evidence Dashboard", layout="wide")
 st.title("AutoGen Evidence & Visualization")
+st.markdown('<div data-testid="dashboard-ready"></div>', unsafe_allow_html=True)
+
+from src.orchestration.approvals import ApprovalManager, GATES
+if "approvals" not in st.session_state:
+    st.session_state.approvals = ApprovalManager()
+with st.sidebar.expander("Approval gates (G1–G4)"):
+    for gate in GATES:
+        if st.button(f"Approve {gate}"):
+            st.session_state.approvals.grant(gate)
+            st.success(f"{gate} granted")
+        st.caption(f"status: {'granted' if st.session_state.approvals.granted(gate) else 'pending'}")
 
 runs = sorted([p for p in BASE.glob("*") if p.is_dir()], key=lambda p: p.stat().st_mtime, reverse=True)
 if not runs:

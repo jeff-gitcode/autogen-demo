@@ -72,4 +72,9 @@ No live OpenAI-compatible endpoint or Langfuse credentials were available; the c
 - Failure-scenario tests added (LLM failure/retry, Langfuse unavailable, unauthorized tool).
 - Dockerfile fixed to copy `src/` and `dashboard/` and install runtime deps; container built and smoke-tested (`/runs`, `/todos` → 200).
 - Final pytest run: **43 passed**.
-- Remaining genuinely unverifiable here: live OpenAI-compatible AutoGen call, live Langfuse trace delivery (credentials), GitHub-hosted CI execution, and dashboard approval buttons G2–G4.
+- Remaining genuinely unverifiable here: live OpenAI-compatible AutoGen call, live Langfuse trace delivery (credentials), GitHub-hosted CI execution and live external credentials.
+
+
+## Final gap-closure run
+
+`./scripts/start_demo.sh` completed end-to-end: 43 pytest tests passed, API created a run, Playwright dashboard journey passed with video/screenshot, and the evidence manifest validated. Docker image built and served `/runs` and `/todos` with 200. Dashboard approval buttons for G1–G4 added. Remaining external-only items: live OpenAI-compatible endpoint, live Langfuse delivery, GitHub-hosted CI run.
