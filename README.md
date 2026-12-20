@@ -119,8 +119,8 @@ Verified: `npx e2e doctor` passes (node/config/browser; no model configured, whi
 # After npm run test:e2e, regenerate the HTML report:
 ./scripts-generate-allure.sh
 # Serve it over HTTP (required: the viewer loads JSON via fetch, blocked on file://)
-./scripts-serve-allure.sh 14120
-# Open http://127.0.0.1:14120/
+./scripts-serve-allure.sh 14121
+# From WSL: http://127.0.0.1:14121/  |  From Windows: http://<WSL-IP>:14121/ (the script prints the IP)
 ```
 
 Verified (third report run): 3 e2e tests passed; Allure shows 3 passed cases with 3 traces and 3 videos attached. In this WSL setup the Allure CLI launcher cannot use the Windows JDK path, so the script invokes `io.qameta.allure.CommandLine` directly with the installed Windows Java. Adjust `JAVA` and `ALLURE_LIB` for other machines (on a normal Linux install with Java on PATH, `npx allure generate allure-results --clean -o allure-report` works).
