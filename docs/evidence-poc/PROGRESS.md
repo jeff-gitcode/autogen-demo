@@ -1,6 +1,6 @@
 # AutoGen Evidence & Visualization POC — Persistent Progress
 
-Current checkpoint: 6 — Playwright dashboard recording + evidence attached to run; manifest validated.
+Current checkpoint: 7 — Docker Compose, CI, demo script and docs; final audit next.
 
 Completed:
 - Inspected repository: existing AutoGen Todo POC (0.7.5), e2e/Allure setup, GitNexus index.
@@ -25,3 +25,5 @@ Reconciliation committed (`e232c0b`). Added modular orchestration (`approvals.py
 Added `StreamCapture` over `team.run_stream()` mapping TextMessage/ToolCall/Handoff/TaskResult to normalized event types; persists `agents/conversations.json`. Full suite: 37 passed.
 
 T12/T13: Playwright dashboard journey passed with video/trace; Allure results generated; video/screenshot/pytest XML attached to run; manifest validates 7 files. 37 pytest tests pass. Langfuse live still unverified.
+
+T14/T15: docker-compose.yml, GitHub Actions workflow, scripts/start_demo.sh and full docs set added. docker compose config OK; 37 pytest tests pass.
