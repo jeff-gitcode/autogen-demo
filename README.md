@@ -130,7 +130,7 @@ docker build -t todo-autogen-poc .
 docker run --rm -p 127.0.0.1:8000:8000 --env-file .env -e TODO_API_URL=http://127.0.0.1:8000 todo-autogen-poc
 ```
 
-**Docker note:** The container cannot access itself via `127.0.0.1` to reach the API bound to its host interface. For Docker, use a separate Todo API container/service and set `TODO_API_URL` to its network hostname; or run the process with host networking on a compatible local Linux setup. The Docker command above is suitable only for starting the server and testing `/api/todos`, not for successful `/agent/ask` calls. A host-side Python run is the standard end-to-end path in this POC.
+**Docker note:** The container cannot access itself via `127.0.0.1` to reach the API bound to its host interface. For a successful tool-calling `/agent/ask` run in Docker, use a separate Todo API container/service and set `TODO_API_URL` to its network hostname, or use host networking on a compatible local Linux setup. The basic container run is verified for `/health`, `/api/todos` (200 with key, 401 without) and a safe 502 from `/agent/ask` when no valid OpenAI key is configured.
 
 ## Adapting to an existing Todo service
 
@@ -150,7 +150,8 @@ Change `TODO_API_URL` and `TODO_API_KEY` to point to a route that implements GET
 ### Verified vs unverified
 
 - **Verified:** 25 automated tests pass; FastAPI routes, validation, auth, mocked agent flow, tool capture, mock API integration, error paths and read-only enforcement are covered.
-- **Unverified:** live OpenAI-compatible tool-calling run (needs a real API key/model), Docker runtime, and any production-behaviour claims. These require manual execution in a configured environment.
+- **Verified later:** Docker build and runtime (image `todo-autogen-poc`, container served `/health` 200, `/api/todos` 200 with key, 401 without, `/agent/ask` safe 502 without a real key).
+- **Unverified:** live OpenAI-compatible tool-calling run (needs a real API key/model) and production-behaviour claims. To close the LLM item with a key: `docker run --rm -p 127.0.0.1:14100:8000 --env-file .env -e APP_API_KEY=local-demo-secret -e TODO_API_URL=http://host.docker.internal:8000 todo-autogen-poc` with the FastAPI app also running on the host and a real `OPENAI_API_KEY` in `.env`, then POST `/agent/ask` and confirm `tool_called: true`, non-empty `todos` and `answer`.
 
 ## References
 
