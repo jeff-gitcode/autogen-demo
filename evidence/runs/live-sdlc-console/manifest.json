@@ -18,6 +18,18 @@
       "sha256": "a4ac1cd7a28d122fcf80d3e1e81ac39f6986a4470ad3a2669be5ff569119f3f5",
       "bytes": 574
     },
+    "observability/trace-reference.json": {
+      "sha256": "681b8ab638b523de4a0fa35bfbe00f33cc77334900911e08d765243fe88ff685",
+      "bytes": 306
+    },
+    "tests/pytest-output.txt": {
+      "sha256": "e4add3da99031e08f2a0c93e1d26c98b171dd8fc8b09ee8501c5c133bd9b8079",
+      "bytes": 100
+    },
+    "tests/pytest-results.xml": {
+      "sha256": "2328276a31ddfbcbd9b1f688f804a109a2ca4be8d259484b13d0ee521913e6f4",
+      "bytes": 4797
+    },
     "videos/autogen-live-sdlc-console.mp4": {
       "sha256": "a5b8bdaa9013af043b098951308b35ed96944c9a8bdfcc6e57ef64c88ea568d7",
       "bytes": 658094

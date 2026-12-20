@@ -1,0 +1,46 @@
+{
+  "uuid": "ae1b29846022097563011a1829f0df82df0b50909d2a44897cd5386772b876d0",
+  "historyId": "tests/autogen-evidence-journey.e2e.ts::AutoGen%20evidence%20user%20journey::walks%20the%20full%20SDLC%20audit%20evidence%20dashboard",
+  "testCaseId": "tests/autogen-evidence-journey.e2e.ts::AutoGen%20evidence%20user%20journey::walks%20the%20full%20SDLC%20audit%20evidence%20dashboard",
+  "name": "AutoGen evidence user journey > walks the full SDLC audit evidence dashboard",
+  "fullName": "tests/autogen-evidence-journey.e2e.ts::AutoGen evidence user journey > walks the full SDLC audit evidence dashboard",
+  "status": "failed",
+  "statusDetails": {
+    "message": "ASSERTION_FAILED: expect.toHaveCount failed\nlocator: getByText(\"planner\")\nexpected: count 4\nobserved: count 0 (match count 0)"
+  },
+  "stage": "finished",
+  "start": 1797764469867,
+  "stop": 1797764478069,
+  "description": "Target: web · file: tests/autogen-evidence-journey.e2e.ts",
+  "labels": [
+    {
+      "name": "suite",
+      "value": "tests/autogen-evidence-journey.e2e.ts"
+    },
+    {
+      "name": "framework",
+      "value": "e2e"
+    },
+    {
+      "name": "language",
+      "value": "TypeScript"
+    },
+    {
+      "name": "target",
+      "value": "web"
+    }
+  ],
+  "links": [],
+  "attachments": [
+    {
+      "name": "e2e trace",
+      "type": "text/markdown",
+      "source": "trace-ae1b2984.md"
+    },
+    {
+      "name": "video video.webm",
+      "type": "video/webm",
+      "source": "video-ae1b2984.webm"
+    }
+  ]
+}

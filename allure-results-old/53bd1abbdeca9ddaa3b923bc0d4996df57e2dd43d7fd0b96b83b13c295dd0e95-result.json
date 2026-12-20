@@ -1,0 +1,32 @@
+{
+  "uuid": "53bd1abbdeca9ddaa3b923bc0d4996df57e2dd43d7fd0b96b83b13c295dd0e95",
+  "historyId": "tests/todos-api.e2e.ts::GET%20%2Fapi%2Ftodos%20returns%20the%20three%20seeded%20todos",
+  "testCaseId": "tests/todos-api.e2e.ts::GET%20%2Fapi%2Ftodos%20returns%20the%20three%20seeded%20todos",
+  "name": "GET /api/todos returns the three seeded todos",
+  "fullName": "tests/todos-api.e2e.ts::GET /api/todos returns the three seeded todos",
+  "status": "skipped",
+  "stage": "finished",
+  "start": 1797764462104,
+  "stop": 1797764462104,
+  "description": "Target: web · file: tests/todos-api.e2e.ts",
+  "labels": [
+    {
+      "name": "suite",
+      "value": "tests/todos-api.e2e.ts"
+    },
+    {
+      "name": "framework",
+      "value": "e2e"
+    },
+    {
+      "name": "language",
+      "value": "TypeScript"
+    },
+    {
+      "name": "target",
+      "value": "web"
+    }
+  ],
+  "links": [],
+  "attachments": []
+}

@@ -1,0 +1,86 @@
+{
+  "run_id": "real-autogen-sdlc",
+  "status": "completed",
+  "files": {
+    "run.json": {
+      "sha256": "5b828d42a364871e5117df24fff0e00aa51e65dd443491799d099ec903bd7061",
+      "bytes": 96
+    },
+    "events.jsonl": {
+      "sha256": "1908872b658a350a0223384a0f0dfb965c9849497a939c50f4023d85bbe2242b",
+      "bytes": 4038
+    },
+    "execution-summary.json": {
+      "sha256": "d6cbb0582e2d0a4552f4e561960cf5b48fd23dba595783c40e2e4e8d8ba7fad4",
+      "bytes": 42
+    },
+    "agents/conversations.json": {
+      "sha256": "0c44fac05f9586f5f582448156ce7c1afe7096dcee4d72951d39caeb0cdcf139",
+      "bytes": 2640
+    },
+    "observability/trace-reference.json": {
+      "sha256": "1ee0023e2c7a55b7fbd23a9658344ee7416096208acb5aaddd6d7f1c04f88339",
+      "bytes": 304
+    },
+    "tests/pytest-output.txt": {
+      "sha256": "d6d2ce901e719ccb25306849f366c43f30c879fa1332e6ceb82c9abd484a5fa2",
+      "bytes": 100
+    },
+    "tests/pytest-results.xml": {
+      "sha256": "1e383facbe95d2d397bd6842108d9123183e6db3ec600d61dfd47af65b208bcc",
+      "bytes": 4797
+    },
+    "screenshots/01-overview.png": {
+      "sha256": "a7c0d48f8fd44066015d880828cd737d76b5fc438ef0ab1b6c8ef9c80545e771",
+      "bytes": 56704
+    },
+    "screenshots/02-conversations.png": {
+      "sha256": "69abb405a40c5ef21e79687a5a037d6888bee71bda9c928d95a21886db566081",
+      "bytes": 119953
+    },
+    "screenshots/03-timeline.png": {
+      "sha256": "8ba08e994efb6ba886db081b176269763d7acc8e3cbf7ffa14aed930b2374e95",
+      "bytes": 61502
+    },
+    "screenshots/04-observability.png": {
+      "sha256": "163c0f03f80b50f1dfdd2a98b0c6acd0aa9969128fda416aec7ffb7ad654c8ab",
+      "bytes": 65589
+    },
+    "screenshots/05-tests.png": {
+      "sha256": "c8954ddb5205c3ea6ed9712b941c099dfe6c142a5a7bfb34bd56ff175b8e19df",
+      "bytes": 45230
+    },
+    "screenshots/06-video-evidence.png": {
+      "sha256": "a39aa7495b1f3a18290408ec5425e479883f4531c59471549e6dd756d793bdb7",
+      "bytes": 39642
+    },
+    "screenshots/07-api-swagger.png": {
+      "sha256": "a03fe80035d2dc5934e9b016b7619e594fd36378683d73f0ff229f7ff10a0990",
+      "bytes": 119481
+    },
+    "screenshots/08-langfuse-trace.png": {
+      "sha256": "0b4a303931aec54a62d8da7372379add344d3833137b3bc88b52ba8583ded2be",
+      "bytes": 85610
+    },
+    "screenshots/api-swagger.png": {
+      "sha256": "a03fe80035d2dc5934e9b016b7619e594fd36378683d73f0ff229f7ff10a0990",
+      "bytes": 119481
+    },
+    "screenshots/langfuse-trace.png": {
+      "sha256": "0b4a303931aec54a62d8da7372379add344d3833137b3bc88b52ba8583ded2be",
+      "bytes": 85610
+    },
+    "videos/playwright-dashboard-journey.webm": {
+      "sha256": "2981194b746bb5dafff4fc24a2234bda616e178d68354992c3c829f73873aebe",
+      "bytes": 455258
+    }
+  },
+  "dirs": [
+    "agents",
+    "observability",
+    "tests",
+    "screenshots",
+    "videos",
+    "artifacts"
+  ]
+}

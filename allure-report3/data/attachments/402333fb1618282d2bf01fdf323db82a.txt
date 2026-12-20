@@ -1,0 +1,1 @@
+Langfuse trace URL: http://127.0.0.1:3000/project/crewai-demo/traces/7f3d4fbb95f7180d7c38c80fa44312bd

@@ -1,0 +1,9 @@
+{
+  "provider": "langfuse",
+  "host": "http://127.0.0.1:3000",
+  "project": "crewai-demo",
+  "trace_id": "45e467a0c672d208186428a883495482",
+  "trace_url": "http://127.0.0.1:3000/project/crewai-demo/traces/45e467a0c672d208186428a883495482",
+  "run_id": "live-sdlc-console",
+  "verified_http_status": 200
+}

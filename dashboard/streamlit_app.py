@@ -1,4 +1,4 @@
-"""Streamlit evidence dashboard (historical replay + live polling)."""
+"""AutoGen Evidence & Visualization dashboard — visual evidence replay + live polling."""
 
 import json
 import sys
@@ -8,9 +8,10 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+import pandas as pd
 import streamlit as st
 
-BASE = Path(__file__).resolve().parent.parent / "evidence" / "runs"
+BASE = ROOT / "evidence" / "runs"
 
 st.set_page_config(page_title="AutoGen Evidence Dashboard", layout="wide")
 st.title("AutoGen Evidence & Visualization")
@@ -32,31 +33,90 @@ if not runs:
     st.stop()
 
 run = st.sidebar.selectbox("Select run", [p.name for p in runs])
-events_path = runs[[p.name for p in runs].index(run)] / "events.jsonl"
-events = [json.loads(l) for l in events_path.read_text().splitlines()] if events_path.exists() else []
+run_dir = BASE / run
+events_path = run_dir / "events.jsonl"
+events = [json.loads(l) for l in events_path.read_text().splitlines() if l.strip()] if events_path.exists() else []
+
+agent_msgs = [e for e in events if e.get("event_type") == "agent_message"]
+tool_events = [e for e in events if str(e.get("event_type", "")).startswith("tool_")]
+tests_dir = run_dir / "tests"
+test_files = sorted(p.name for p in tests_dir.glob("*")) if tests_dir.exists() else []
+trace_ref = {}
+trace_file = run_dir / "observability" / "trace-reference.json"
+if trace_file.exists():
+    trace_ref = json.loads(trace_file.read_text())
+
+st.caption(f"Run **{run}** · path `{run_dir.relative_to(ROOT)}`")
 
 tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
     "Overview", "Conversations", "Timeline", "LLM Observability", "Test Evidence", "Video Evidence"
 ])
+
 with tab1:
-    st.metric("Run ID", run)
-    st.metric("Events", len(events))
-    st.metric("Tool calls", sum(1 for e in events if e.get("event_type") == "tool"))
+    cols = st.columns(6)
+    cols[0].metric("Run ID", run)
+    cols[1].metric("Events", len(events))
+    cols[2].metric("Agent messages", len(agent_msgs))
+    cols[3].metric("Tool calls", len(tool_events))
+    cols[4].metric("Test files", len(test_files))
+    cols[5].metric("Trace", "linked" if trace_ref else "not configured")
+    st.subheader("Run summary")
+    summary = {"run_id": run, "events": len(events), "agents": sorted({e.get('agent') for e in events if e.get('agent')}),
+               "status": "completed" if any(e.get('event_type') == 'run_completed' for e in events) else "in progress"}
+    st.json(summary)
+
 with tab2:
+    st.subheader("Agent collaboration")
     for e in events:
-        st.write(f"**{e.get('agent')}** · {e.get('event_type')} · {e.get('status')}")
-        st.json(e.get("content", {}))
+        et = e.get("event_type", "")
+        agent = e.get("agent", "system")
+        if et == "agent_message":
+            with st.chat_message("assistant" if agent != "system" else "user"):
+                st.caption(f"{agent} · {e.get('timestamp')} · agent_message")
+                st.write(e.get("content", {}).get("content", ""))
+        elif et.startswith("tool_"):
+            with st.chat_message("assistant"):
+                st.caption(f"{agent} · {e.get('timestamp')} · {et}")
+                st.json(e.get("content", {}))
+
 with tab3:
-    for e in events:
-        st.write(f"`{e.get('sequence')}` {e.get('timestamp')} — {e.get('agent')}/{e.get('event_type')}")
+    st.subheader("Execution timeline")
+    if events:
+        df = pd.DataFrame([{
+            "seq": e.get("sequence"), "timestamp": e.get("timestamp"),
+            "agent": e.get("agent"), "event": e.get("event_type"), "status": e.get("status"),
+        } for e in events])
+        st.table(df)
+        st.bar_chart(df.groupby("agent").size())
+    else:
+        st.info("No events yet.")
+
 with tab4:
-    st.write("Langfuse trace link appears when LANGFUSE_HOST is configured.")
-    st.write(f"Trace URL: {__import__('os').getenv('LANGFUSE_HOST') or 'not configured'}")
+    st.subheader("LLM observability")
+    if trace_ref:
+        st.success(f"Langfuse trace: {trace_ref.get('trace_id')}")
+        st.markdown(f"[Open Langfuse trace]({trace_ref.get('trace_url')})")
+        st.json(trace_ref)
+    else:
+        st.warning("Langfuse trace link appears when LANGFUSE_HOST is configured.")
+        st.write(f"Trace URL: {__import__('os').getenv('LANGFUSE_HOST') or 'not configured'}")
+
 with tab5:
-    st.write("API, integration and browser test evidence is written to the run's tests/ folder.")
-    st.code((runs[[p.name for p in runs].index(run)] / "tests").as_posix())
+    st.subheader("Test evidence")
+    st.write(f"Test directory: `{tests_dir.relative_to(ROOT)}`")
+    for name in test_files:
+        st.write(f"- {name}")
+    out = tests_dir / "pytest-output.txt"
+    if out.exists():
+        st.code(out.read_text()[-1500:])
+
 with tab6:
-    videos = list((runs[[p.name for p in runs].index(run)] / "videos").glob("*"))
+    st.subheader("Video evidence")
+    videos = sorted((run_dir / "videos").glob("*")) if (run_dir / "videos").exists() else []
     st.write(f"Videos: {len(videos)}")
     for v in videos:
+        st.caption(v.name)
         st.video(str(v))
+    shots = sorted((run_dir / "screenshots").glob("*")) if (run_dir / "screenshots").exists() else []
+    for s in shots:
+        st.image(str(s), caption=s.name)

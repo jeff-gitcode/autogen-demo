@@ -1,0 +1,32 @@
+{
+  "uuid": "4c2977cc8e0d0fcd607f989a1161a09a02ec50e8a967e9940546ce6276a6ed0b",
+  "historyId": "tests/agent-journey.e2e.ts::agent%20endpoint%20journey::rejects%20an%20empty%20message",
+  "testCaseId": "tests/agent-journey.e2e.ts::agent%20endpoint%20journey::rejects%20an%20empty%20message",
+  "name": "agent endpoint journey > rejects an empty message",
+  "fullName": "tests/agent-journey.e2e.ts::agent endpoint journey > rejects an empty message",
+  "status": "skipped",
+  "stage": "finished",
+  "start": 1797764462104,
+  "stop": 1797764462104,
+  "description": "Target: web · file: tests/agent-journey.e2e.ts",
+  "labels": [
+    {
+      "name": "suite",
+      "value": "tests/agent-journey.e2e.ts"
+    },
+    {
+      "name": "framework",
+      "value": "e2e"
+    },
+    {
+      "name": "language",
+      "value": "TypeScript"
+    },
+    {
+      "name": "target",
+      "value": "web"
+    }
+  ],
+  "links": [],
+  "attachments": []
+}

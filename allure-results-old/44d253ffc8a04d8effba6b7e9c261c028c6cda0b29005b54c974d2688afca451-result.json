@@ -1,0 +1,32 @@
+{
+  "uuid": "44d253ffc8a04d8effba6b7e9c261c028c6cda0b29005b54c974d2688afca451",
+  "historyId": "tests/agent-journey.e2e.ts::agent%20endpoint%20journey::returns%20a%20safe%20502%20without%20a%20configured%20OpenAI%20key",
+  "testCaseId": "tests/agent-journey.e2e.ts::agent%20endpoint%20journey::returns%20a%20safe%20502%20without%20a%20configured%20OpenAI%20key",
+  "name": "agent endpoint journey > returns a safe 502 without a configured OpenAI key",
+  "fullName": "tests/agent-journey.e2e.ts::agent endpoint journey > returns a safe 502 without a configured OpenAI key",
+  "status": "skipped",
+  "stage": "finished",
+  "start": 1797764462104,
+  "stop": 1797764462104,
+  "description": "Target: web · file: tests/agent-journey.e2e.ts",
+  "labels": [
+    {
+      "name": "suite",
+      "value": "tests/agent-journey.e2e.ts"
+    },
+    {
+      "name": "framework",
+      "value": "e2e"
+    },
+    {
+      "name": "language",
+      "value": "TypeScript"
+    },
+    {
+      "name": "target",
+      "value": "web"
+    }
+  ],
+  "links": [],
+  "attachments": []
+}

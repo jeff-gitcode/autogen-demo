@@ -1,0 +1,32 @@
+{
+  "uuid": "7089473997ff54b396f6fa76730ca353bae2da6e230757b8989c898a2e1302d4",
+  "historyId": "tests/example.e2e.ts::Swagger%20docs%20are%20reachable",
+  "testCaseId": "tests/example.e2e.ts::Swagger%20docs%20are%20reachable",
+  "name": "Swagger docs are reachable",
+  "fullName": "tests/example.e2e.ts::Swagger docs are reachable",
+  "status": "skipped",
+  "stage": "finished",
+  "start": 1797764462104,
+  "stop": 1797764462104,
+  "description": "Target: web · file: tests/example.e2e.ts",
+  "labels": [
+    {
+      "name": "suite",
+      "value": "tests/example.e2e.ts"
+    },
+    {
+      "name": "framework",
+      "value": "e2e"
+    },
+    {
+      "name": "language",
+      "value": "TypeScript"
+    },
+    {
+      "name": "target",
+      "value": "web"
+    }
+  ],
+  "links": [],
+  "attachments": []
+}
