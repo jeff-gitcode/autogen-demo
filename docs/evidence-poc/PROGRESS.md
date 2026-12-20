@@ -1,6 +1,6 @@
 # AutoGen Evidence & Visualization POC — Persistent Progress
 
-Current checkpoint: 10 — Full demo script passes end-to-end; remaining items require external credentials/CI.
+Current checkpoint: 11 — AutoGen v1 bridge and Langfuse live trace verified; only GitHub-hosted CI remains.
 
 Completed:
 - Inspected repository: existing AutoGen Todo POC (0.7.5), e2e/Allure setup, GitNexus index.
@@ -33,3 +33,5 @@ Final audit committed in `docs/evidence-poc/FINAL_AUDIT.md`: 37 tests pass; mani
 Gap closure: state machine, G1–G4 approvals, retry, sandbox, Langfuse OTLP hook, failure tests, Dockerfile fix. 43 pytest tests pass; Docker container served /runs and /todos. Remaining: live LLM/Langfuse credentials, hosted CI, dashboard approval buttons.
 
 Demo script verified end-to-end (43 pytest passed, Playwright passed, manifest valid). Dashboard approval buttons added and import path fixed.
+
+Langfuse SDK v5 live trace verified (trace page 200); observability module updated; 46 tests pass.

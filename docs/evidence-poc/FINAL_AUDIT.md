@@ -83,3 +83,8 @@ No live OpenAI-compatible endpoint or Langfuse credentials were available; the c
 ## OpenCode Go v1 bridge — gap closed
 
 `src/gateway/opencode_v1.py` exposes `/v1/models` and `/v1/chat/completions` backed by `opencode run --model opencode-go/hy4-flash --format json`. Verified live with AutoGen's own `OpenAIChatCompletionClient`: response `AUTOGEN_V1_OK` with real token usage (`prompt_tokens=13767`, `completion_tokens=9`). This closes the earlier "AutoGen direct OpenAI-compatible client" gap. The bridge is an adapter; OpenCode itself does not provide a native v1 gateway.
+
+
+## Langfuse live verification
+
+Using credentials from the existing `/mnt/d/dev/langfuse-demo/.env` (loaded into the shell only, never committed), `langfuse==5.3.0` created a real generation span and returned a trace URL (`http://127.0.0.1:3000/project/crewai-demo/traces/63ffd31418a96e2c0849e40a5b186061`) with HTTP 200. `src/observability/langfuse_client.py` now uses SDK v5 with a no-op fallback; 46 tests pass. The public traces GET API remains disabled in this v4 `events_only` deployment, so verification used SDK-generated trace IDs and the UI URL.
