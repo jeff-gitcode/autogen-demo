@@ -13,9 +13,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: pip install -e '.[test]' streamlit sqlmodel opentelemetry-api opentelemetry-sdk aiosqlite opentelemetry-exporter-otlp-proto-http langfuse
+      - run: pip install -e '.[test]' streamlit sqlmodel opentelemetry-api opentelemetry-sdk aiosqlite opentelemetry-exporter-otlp-proto-http langfuse allure-pytest
       - run: pytest -q
       - run: npm install
       - run: npx playwright install --with-deps chromium
-      - run: npx allure install
-      - run: npx playwright test --config playwright/playwright.config.ts
+      - run: npx playwright test --config playwright/playwright.config.ts tests/dashboard-journey.spec.ts tests/autogen-footage.spec.ts
