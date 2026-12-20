@@ -109,6 +109,10 @@
     "videos/playwright-dashboard-journey.webm": {
       "sha256": "2981194b746bb5dafff4fc24a2234bda616e178d68354992c3c829f73873aebe",
       "bytes": 455258
+    },
+    "videos/tools-live-visual-evidence.webm": {
+      "sha256": "024647c0b01464b724c68e5c70683ac017e1d1cb8edd0bed8af3729241924e12",
+      "bytes": 907240
     }
   },
   "dirs": [
