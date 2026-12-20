@@ -1,5 +1,6 @@
 {
   "run_id": "ed1df098-b50f-478f-8198-a2b45e977587",
+  "status": "completed",
   "files": {
     "run.json": {
       "sha256": "ac2205bd3932e3f93ebc68ff4132dcaf1645a313b8d0527798a468e03fd52ecb",
@@ -12,6 +13,22 @@
     "execution-summary.json": {
       "sha256": "aa179a9a9ec2c8fcc0aae49be81a8749a65d8548a195b2bd3a67c3b7d7228cec",
       "bytes": 36
+    },
+    "tests/pytest-output.txt": {
+      "sha256": "8e1d293204e747a8b3d98dcc458ecdeb41c9c3c90073b3e88d5a4c2a28bdbc0b",
+      "bytes": 100
+    },
+    "tests/pytest-results.xml": {
+      "sha256": "1dd4b4e748049ec24fe701ee76a85b15107860f7982838fa54c3ff5d421ff858",
+      "bytes": 3916
+    },
+    "screenshots/overview.png": {
+      "sha256": "cca71af4601b4a835dd4810c2934167f2e96695c037892ded619d5578d804a59",
+      "bytes": 25720
+    },
+    "videos/dashboard-journey.webm": {
+      "sha256": "7a66e2bcc23bd6bb85a607b8727e191f803a3be61cb1a3edce00c30b0b8907fb",
+      "bytes": 80558
     }
   },
   "dirs": [

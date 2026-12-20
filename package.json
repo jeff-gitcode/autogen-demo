@@ -2,9 +2,12 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "e2e": "^0.26.1",
+    "@e2e-dev/core": "^0.26.1",
     "@e2e-dev/web": "^0.17.2",
-    "@e2e-dev/core": "^0.26.1"
+    "@playwright/test": "^1.66.1",
+    "allure": "^3.34.1",
+    "allure-playwright": "^3.16.0",
+    "e2e": "^0.26.1"
   },
   "scripts": {
     "test:e2e": "e2e run"

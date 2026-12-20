@@ -1,6 +1,6 @@
 # AutoGen Evidence & Visualization POC — Persistent Progress
 
-Current checkpoint: 5 — Real AutoGen run_stream capture mapped to normalized events.
+Current checkpoint: 6 — Playwright dashboard recording + evidence attached to run; manifest validated.
 
 Completed:
 - Inspected repository: existing AutoGen Todo POC (0.7.5), e2e/Allure setup, GitNexus index.
@@ -23,3 +23,5 @@ Completed T06–T11: four-agent workflow with approval gate, FastAPI run service
 Reconciliation committed (`e232c0b`). Added modular orchestration (`approvals.py`, `termination.py`), observability event taxonomy, compatibility re-exports, SSE `/runs/{id}/stream`, `/runs/{id}/tests`, unified `src/api/main.py`. Full suite: 36 passed.
 
 Added `StreamCapture` over `team.run_stream()` mapping TextMessage/ToolCall/Handoff/TaskResult to normalized event types; persists `agents/conversations.json`. Full suite: 37 passed.
+
+T12/T13: Playwright dashboard journey passed with video/trace; Allure results generated; video/screenshot/pytest XML attached to run; manifest validates 7 files. 37 pytest tests pass. Langfuse live still unverified.

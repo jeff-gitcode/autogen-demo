@@ -5,7 +5,7 @@ import json
 import zipfile
 from pathlib import Path
 
-REQUIRED_FILES = ["run.json", "events.jsonl", "execution-summary.json", "manifest.json"]
+REQUIRED_FILES = ["run.json", "events.jsonl", "execution-summary.json"]
 REQUIRED_DIRS = ["agents", "observability", "tests", "screenshots", "videos", "artifacts"]
 
 
@@ -14,14 +14,19 @@ def sha256(path: Path) -> str:
 
 
 def build_manifest(run_dir: Path) -> dict:
-    files = {}
+    for d in REQUIRED_DIRS:
+        (run_dir / d).mkdir(parents=True, exist_ok=True)
+    files: dict[str, dict] = {}
     for name in REQUIRED_FILES:
         p = run_dir / name
         if p.exists():
             files[name] = {"sha256": sha256(p), "bytes": p.stat().st_size}
     for d in REQUIRED_DIRS:
-        (run_dir / d).mkdir(parents=True, exist_ok=True)
-    manifest = {"run_id": run_dir.name, "files": files, "dirs": REQUIRED_DIRS}
+        for p in sorted((run_dir / d).rglob("*")):
+            if p.is_file():
+                rel = p.relative_to(run_dir).as_posix()
+                files[rel] = {"sha256": sha256(p), "bytes": p.stat().st_size}
+    manifest = {"run_id": run_dir.name, "status": "completed", "files": files, "dirs": REQUIRED_DIRS}
     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return manifest
 
@@ -36,6 +41,7 @@ def validate_manifest(run_dir: Path) -> bool:
 
 
 def export_zip(run_dir: Path, dest: Path) -> Path:
+    build_manifest(run_dir)
     dest.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as zf:
         for p in run_dir.rglob("*"):
