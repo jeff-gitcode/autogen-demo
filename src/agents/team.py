@@ -1,0 +1,62 @@
+"""Four-agent AutoGen SDLC workflow with evidence events."""
+
+from collections.abc import Awaitable, Callable
+
+from autogen_agentchat.agents import AssistantAgent
+from autogen_agentchat.base import OrTerminationCondition
+from autogen_agentchat.conditions import MaxMessageTermination, SourceMatchTermination
+from autogen_agentchat.teams import RoundRobinGroupChat
+from autogen_ext.models.replay import ReplayChatCompletionClient
+
+from src.evidence.schema import ExecutionEvent
+
+AgentFactory = Callable[[str], AssistantAgent]
+
+ROLES = {
+    "planner": "Analyze requirements, define tasks and dependencies. Produce a plan only; do not write code.",
+    "developer": "Implement approved changes in source code; follow project conventions.",
+    "reviewer": "Review code quality, security and architecture. Request corrections where necessary.",
+    "tester": "Define and execute test cases through tools. Report actual results; never invent them.",
+}
+
+
+class SDLCWorkflow:
+    def __init__(self, run_id: str, model_client_factory: Callable[[str], object] | None = None):
+        self.run_id = run_id
+        self.events: list[ExecutionEvent] = []
+        self.seq = 0
+        self.approval = False
+        factory = model_client_factory or (lambda role: ReplayChatCompletionClient([f"{role} output"]))
+        self.agents = [
+            AssistantAgent(name=role, model_client=factory(role), system_message=prompt)
+            for role, prompt in ROLES.items()
+        ]
+        self.team = RoundRobinGroupChat(
+            self.agents,
+            termination_condition=OrTerminationCondition(
+                SourceMatchTermination("tester"), MaxMessageTermination(8)
+            ),
+            max_turns=8,
+        )
+
+    def _emit(self, agent: str, event_type: str, status: str, **content) -> None:
+        self.seq += 1
+        self.events.append(ExecutionEvent(
+            run_id=self.run_id, sequence=self.seq, agent=agent,
+            event_type=event_type, status=status, content=content,
+        ))
+
+    def approve(self, approved: bool) -> None:
+        self.approval = approved
+        self._emit("human", "approval", "ok" if approved else "denied", approved=approved)
+
+    async def run(self, task: str, runner: Callable[..., Awaitable[object]] | None = None) -> object:
+        self._emit("system", "run_start", "ok", task=task)
+        if not self.approval:
+            self._emit("human", "approval_gate", "blocked", reason="awaiting human approval")
+            raise PermissionError("human approval required before workflow execution")
+        if runner is None:
+            runner = self.team.run
+        result = await runner(task=task)
+        self._emit("system", "run_complete", "ok", messages=len(getattr(result, "messages", [])))
+        return result
