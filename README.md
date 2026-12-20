@@ -151,7 +151,8 @@ Change `TODO_API_URL` and `TODO_API_KEY` to point to a route that implements GET
 
 - **Verified:** 25 automated tests pass; FastAPI routes, validation, auth, mocked agent flow, tool capture, mock API integration, error paths and read-only enforcement are covered.
 - **Verified later:** Docker build and runtime (image `todo-autogen-poc`, container served `/health` 200, `/api/todos` 200 with key, 401 without, `/agent/ask` safe 502 without a real key).
-- **Unverified:** live OpenAI-compatible tool-calling run (needs a real API key/model) and production-behaviour claims. To close the LLM item with a key: `docker run --rm -p 127.0.0.1:14100:8000 --env-file .env -e APP_API_KEY=local-demo-secret -e TODO_API_URL=http://host.docker.internal:8000 todo-autogen-poc` with the FastAPI app also running on the host and a real `OPENAI_API_KEY` in `.env`, then POST `/agent/ask` and confirm `tool_called: true`, non-empty `todos` and `answer`.
+- **Live tool call (OpenCode Go, not AutoGen client):** verified with `opencode run -m opencode-go/hy4-flash --auto` against a running FastAPI app; the model performed a real HTTP GET of `/api/todos` with the API key, returned the exact JSON (`id/title/completed`) and correctly identified todos 1 and 3 as incomplete. The app access log confirmed `GET /api/todos 200 OK`.
+- **Unverified:** AutoGen's own `OpenAIChatCompletionClient` speaking directly to an OpenAI-compatible `hy4-flash` endpoint (OpenCode Go is only exposed through `opencode run`/ACP here, not a plain `/v1` gateway), and production-behaviour claims. To close that last gap, expose an OpenAI-compatible `base_url` for `hy4-flash` and set `OPENAI_API_KEY`/`OPENAI_MODEL` accordingly, then POST `/agent/ask` and confirm `tool_called: true`, non-empty `todos` and `answer`.
 
 ## References
 
