@@ -1,0 +1,25 @@
+{
+  "run_id": "ed1df098-b50f-478f-8198-a2b45e977587",
+  "files": {
+    "run.json": {
+      "sha256": "ac2205bd3932e3f93ebc68ff4132dcaf1645a313b8d0527798a468e03fd52ecb",
+      "bytes": 49
+    },
+    "events.jsonl": {
+      "sha256": "37d30797545477b8527ab2c1ac80bf7ce7efa0c12e762cd8d4b121eaa954c3a5",
+      "bytes": 826
+    },
+    "execution-summary.json": {
+      "sha256": "aa179a9a9ec2c8fcc0aae49be81a8749a65d8548a195b2bd3a67c3b7d7228cec",
+      "bytes": 36
+    }
+  },
+  "dirs": [
+    "agents",
+    "observability",
+    "tests",
+    "screenshots",
+    "videos",
+    "artifacts"
+  ]
+}
