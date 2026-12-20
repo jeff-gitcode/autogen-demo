@@ -206,3 +206,8 @@ The AutoGen SDLC guide is verified in this repo with an e2e journey suite:
 - Live footage clip of the Langfuse trace UI: `evidence/runs/real-autogen-sdlc/videos/langfuse-trace-footage.webm` (22.3 s; Tree / Timeline / Graph views and a tool span inspected).
 - Reference: `evidence/runs/real-autogen-sdlc/observability/trace-reference.json`.
 - Allure 3 report includes 46 pytest AutoGen-SDLC verification tests + 3 Playwright visual-evidence tests = 49 passed.
+
+
+## 11. Overview GIF
+
+`evidence/videos/autogen-sdlc-evidence-general.gif` (800x450, 55 s, 3.6 MB) combines the four live evidence clips: AutoGen SDLC dashboard (real agent conversations/timeline), Todo API Swagger live call, Langfuse trace UI, and Allure 3 report.

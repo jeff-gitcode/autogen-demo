@@ -170,6 +170,10 @@
       "sha256": "b3fb9e8f17e4c3b2d68fd34f47f83f13617c9211b836a50527751c7d5cd779ef",
       "bytes": 518625
     },
+    "videos/autogen-sdlc-evidence-general.gif": {
+      "sha256": "7259b068ce04a0efb3ec3d11c4d947a0698b807c443098185b4323454679df39",
+      "bytes": 3685307
+    },
     "videos/langfuse-trace-footage.webm": {
       "sha256": "e83df74943339db8742e202d72a2c94a62653432daf0c264087884db1373006c",
       "bytes": 539899
