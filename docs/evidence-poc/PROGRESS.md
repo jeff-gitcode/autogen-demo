@@ -1,6 +1,6 @@
 # AutoGen Evidence & Visualization POC — Persistent Progress
 
-Current checkpoint: 3 — FastAPI/evidence/dashboard working; browser recording next.
+Current checkpoint: 4 — Reconciled with full source doc; modular orchestration + SSE + tests endpoint added.
 
 Completed:
 - Inspected repository: existing AutoGen Todo POC (0.7.5), e2e/Allure setup, GitNexus index.
@@ -19,3 +19,5 @@ Blockers/unverified:
 Completed T03–T05: scaffolded `src/`, deterministic Todo API, event schema/JSONL/SQLite store with redaction. Unit tests: 3 passed.
 
 Completed T06–T11: four-agent workflow with approval gate, FastAPI run service, JSONL/SQLite store, evidence manifest/ZIP export, Streamlit dashboard, OpenTelemetry tracer. Full suite: 32 passed. Langfuse live export unverified (no credentials).
+
+Reconciliation committed (`e232c0b`). Added modular orchestration (`approvals.py`, `termination.py`), observability event taxonomy, compatibility re-exports, SSE `/runs/{id}/stream`, `/runs/{id}/tests`, unified `src/api/main.py`. Full suite: 36 passed.

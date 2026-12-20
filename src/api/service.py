@@ -84,6 +84,14 @@ async def get_evidence(run_id: str) -> dict:
     return {"valid": validate_manifest(entry["dir"])}
 
 
+@router.get("/{run_id}/tests")
+async def get_tests(run_id: str) -> dict:
+    entry = RUNS.get(run_id)
+    if not entry:
+        raise HTTPException(404, "run not found")
+    test_events = [e for e in entry["store"].read(run_id) if e.event_type.startswith("test_")]
+    return {"run_id": run_id, "tests": [e.model_dump() for e in test_events]}
+
 @router.post("/{run_id}/cancel")
 async def cancel_run(run_id: str) -> dict:
     entry = RUNS.get(run_id)
