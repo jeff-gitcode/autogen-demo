@@ -1,6 +1,6 @@
 # AutoGen Evidence & Visualization POC — Persistent Progress
 
-Current checkpoint: 11 — AutoGen v1 bridge and Langfuse live trace verified; only GitHub-hosted CI remains.
+Current checkpoint: 12 — All locally verifiable items complete; only hosted GitHub CI run remains external.
 
 Completed:
 - Inspected repository: existing AutoGen Todo POC (0.7.5), e2e/Allure setup, GitNexus index.
@@ -35,3 +35,5 @@ Gap closure: state machine, G1–G4 approvals, retry, sandbox, Langfuse OTLP hoo
 Demo script verified end-to-end (43 pytest passed, Playwright passed, manifest valid). Dashboard approval buttons added and import path fixed.
 
 Langfuse SDK v5 live trace verified (trace page 200); observability module updated; 46 tests pass.
+
+CI workflow steps verified locally: 46 pytest passed, Playwright passed with self-started dashboard. Workflow deps updated for Langfuse/OTLP.

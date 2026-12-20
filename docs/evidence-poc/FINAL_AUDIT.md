@@ -88,3 +88,8 @@ No live OpenAI-compatible endpoint or Langfuse credentials were available; the c
 ## Langfuse live verification
 
 Using credentials from the existing `/mnt/d/dev/langfuse-demo/.env` (loaded into the shell only, never committed), `langfuse==5.3.0` created a real generation span and returned a trace URL (`http://127.0.0.1:3000/project/crewai-demo/traces/63ffd31418a96e2c0849e40a5b186061`) with HTTP 200. `src/observability/langfuse_client.py` now uses SDK v5 with a no-op fallback; 46 tests pass. The public traces GET API remains disabled in this v4 `events_only` deployment, so verification used SDK-generated trace IDs and the UI URL.
+
+
+## Local CI verification
+
+Ran the exact GitHub Actions steps locally: pip deps, `pytest -q` (**46 passed**), npm deps, `npx playwright test` (**1 passed** after adding a `webServer` in `playwright.config.ts` so CI starts Streamlit automatically), Allure results generated. Hosted GitHub run remains external-only.

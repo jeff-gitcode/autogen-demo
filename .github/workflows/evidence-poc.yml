@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: pip install -e '.[test]' streamlit sqlmodel opentelemetry-api opentelemetry-sdk aiosqlite
+      - run: pip install -e '.[test]' streamlit sqlmodel opentelemetry-api opentelemetry-sdk aiosqlite opentelemetry-exporter-otlp-proto-http langfuse
       - run: pytest -q
       - run: npm install
       - run: npx playwright install --with-deps chromium
