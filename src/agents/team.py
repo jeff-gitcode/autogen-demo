@@ -10,6 +10,9 @@ from autogen_ext.models.replay import ReplayChatCompletionClient
 
 from src.evidence.schema import ExecutionEvent
 from src.orchestration.runner import StreamCapture
+from src.orchestration.approvals import ApprovalManager, GATES
+from src.orchestration.state import transition
+from src.orchestration.termination import should_retry
 
 AgentFactory = Callable[[str], AssistantAgent]
 
@@ -27,6 +30,8 @@ class SDLCWorkflow:
         self.events: list[ExecutionEvent] = []
         self.seq = 0
         self.approval = False
+        self.approvals = ApprovalManager()
+        self.state = "PENDING"
         factory = model_client_factory or (lambda role: ReplayChatCompletionClient([f"{role} output"]))
         self.agents = [
             AssistantAgent(name=role, model_client=factory(role), system_message=prompt)
@@ -47,12 +52,16 @@ class SDLCWorkflow:
             event_type=event_type, status=status, content=content,
         ))
 
-    def approve(self, approved: bool) -> None:
+    def approve(self, approved: bool, gate: str = GATES[0]) -> None:
         self.approval = approved
-        self._emit("human", "approval", "ok" if approved else "denied", approved=approved)
+        (self.approvals.grant if approved else self.approvals.request)(gate)
+        self._emit("human", "approval_granted" if approved else "approval_rejected", "ok", gate=gate)
 
     async def run(self, task: str, runner: Callable[..., Awaitable[object]] | None = None) -> object:
-        self._emit("system", "run_start", "ok", task=task)
+        self.state = transition(self.state, "PLANNING")
+        self._emit("system", "run_started", "ok", task=task)
+        self.state = transition(self.state, "AWAITING_APPROVAL")
+        self._emit("human", "approval_requested", "ok", gate=GATES[0])
         if not self.approval:
             self._emit("human", "approval_gate", "blocked", reason="awaiting human approval")
             raise PermissionError("human approval required before workflow execution")
@@ -63,6 +72,17 @@ class SDLCWorkflow:
             self.events = await capture.capture(self.team.run_stream(task=task))
             self.conversations = capture.conversations
             return SimpleNamespace(messages=[e.model_dump() for e in capture.events])
-        result = await runner(task=task)
+        attempt = 0
+        while True:
+            try:
+                result = await runner(task=task)
+                break
+            except Exception as exc:
+                attempt += 1
+                self._emit("system", "run_failed", "error", error=str(exc), attempt=attempt)
+                if not should_retry(attempt):
+                    raise
+        self.state = "COMPLETING"
+        self.state = "COMPLETED"
         self._emit("system", "run_completed", "ok", messages=len(getattr(result, "messages", [])))
         return result

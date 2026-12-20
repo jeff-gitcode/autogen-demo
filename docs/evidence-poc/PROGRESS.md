@@ -1,6 +1,6 @@
 # AutoGen Evidence & Visualization POC — Persistent Progress
 
-Current checkpoint: 8 — Final audit complete; documented verified vs unverified.
+Current checkpoint: 9 — Audited gaps closed in code; Docker build verified; remaining items need external credentials.
 
 Completed:
 - Inspected repository: existing AutoGen Todo POC (0.7.5), e2e/Allure setup, GitNexus index.
@@ -29,3 +29,5 @@ T12/T13: Playwright dashboard journey passed with video/trace; Allure results ge
 T14/T15: docker-compose.yml, GitHub Actions workflow, scripts/start_demo.sh and full docs set added. docker compose config OK; 37 pytest tests pass.
 
 Final audit committed in `docs/evidence-poc/FINAL_AUDIT.md`: 37 tests pass; manifest valid; Docker config OK; Langfuse/live LLM remain unverified; G2–G4 and failure scenarios partial.
+
+Gap closure: state machine, G1–G4 approvals, retry, sandbox, Langfuse OTLP hook, failure tests, Dockerfile fix. 43 pytest tests pass; Docker container served /runs and /todos. Remaining: live LLM/Langfuse credentials, hosted CI, dashboard approval buttons.
