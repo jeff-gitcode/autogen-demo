@@ -1,1 +1,1 @@
-{"id":"77f63a304a432bc7afa89d7317b68b7c.d41d8cd98f00b204e9800998ecf8427e","fullName":"tests/readonly-journey.e2e.ts::PATCH /api/todos/1 is not available","name":"PATCH /api/todos/1 is not available","status":"passed","testResultsByEnv":{"default":"80ff7653bc63b3e23cae4c47fa2ba2e8"}}
+{"id":"77f63a304a432bc7afa89d7317b68b7c.d41d8cd98f00b204e9800998ecf8427e","fullName":"tests/readonly-journey.e2e.ts::PATCH /api/todos/1 is not available","name":"PATCH /api/todos/1 is not available","status":"skipped","testResultsByEnv":{"default":"80ff7653bc63b3e23cae4c47fa2ba2e8"}}

@@ -13,6 +13,10 @@
     "execution-summary.json": {
       "sha256": "98427d2c2e3967d9543d1eb1d172962746aac367fb113a3f080b3b0111a0aa4f",
       "bytes": 36
+    },
+    "videos/e2e-autogen-journey.webm": {
+      "sha256": "8483916ad22fa9121d3a71b1e0a038779236412e751618858a27e3bae3aecae3",
+      "bytes": 116109
     }
   },
   "dirs": [
