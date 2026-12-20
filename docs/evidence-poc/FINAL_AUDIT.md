@@ -78,3 +78,8 @@ No live OpenAI-compatible endpoint or Langfuse credentials were available; the c
 ## Final gap-closure run
 
 `./scripts/start_demo.sh` completed end-to-end: 43 pytest tests passed, API created a run, Playwright dashboard journey passed with video/screenshot, and the evidence manifest validated. Docker image built and served `/runs` and `/todos` with 200. Dashboard approval buttons for G1–G4 added. Remaining external-only items: live OpenAI-compatible endpoint, live Langfuse delivery, GitHub-hosted CI run.
+
+
+## OpenCode Go v1 bridge — gap closed
+
+`src/gateway/opencode_v1.py` exposes `/v1/models` and `/v1/chat/completions` backed by `opencode run --model opencode-go/hy4-flash --format json`. Verified live with AutoGen's own `OpenAIChatCompletionClient`: response `AUTOGEN_V1_OK` with real token usage (`prompt_tokens=13767`, `completion_tokens=9`). This closes the earlier "AutoGen direct OpenAI-compatible client" gap. The bridge is an adapter; OpenCode itself does not provide a native v1 gateway.

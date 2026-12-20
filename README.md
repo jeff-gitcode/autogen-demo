@@ -88,6 +88,10 @@ Automated tests do **not** use OpenAI or the network. They cover:
 
 A live OpenAI tool-calling run must be tested separately after configuring a key.
 
+## OpenAI-compatible bridge (AutoGen → OpenCode Go)
+
+`src/gateway/opencode_v1.py` adds `/v1/models` and `/v1/chat/completions` to the evidence API, backed by `opencode run -m opencode-go/hy4-flash --format json`. AutoGen's `OpenAIChatCompletionClient` can call it with `model="opencode-go/hy4-flash"`, `base_url="http://127.0.0.1:<port>/v1"`, `api_key="local"` and explicit `model_info` (function_calling=True). Verified live response: `AUTOGEN_V1_OK` with real token usage.
+
 ## End-to-end tests (e2e)
 
 The project is set up for [e2e](https://e2e.com/docs) (locators-only, no model/API key needed for these tests). Node.js 24.8+ or 22.22+ is required.
