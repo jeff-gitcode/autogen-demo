@@ -1,6 +1,6 @@
 # AutoGen Evidence & Visualization POC — Persistent Progress
 
-Current checkpoint: 7 — Docker Compose, CI, demo script and docs; final audit next.
+Current checkpoint: 8 — Final audit complete; documented verified vs unverified.
 
 Completed:
 - Inspected repository: existing AutoGen Todo POC (0.7.5), e2e/Allure setup, GitNexus index.
@@ -27,3 +27,5 @@ Added `StreamCapture` over `team.run_stream()` mapping TextMessage/ToolCall/Hand
 T12/T13: Playwright dashboard journey passed with video/trace; Allure results generated; video/screenshot/pytest XML attached to run; manifest validates 7 files. 37 pytest tests pass. Langfuse live still unverified.
 
 T14/T15: docker-compose.yml, GitHub Actions workflow, scripts/start_demo.sh and full docs set added. docker compose config OK; 37 pytest tests pass.
+
+Final audit committed in `docs/evidence-poc/FINAL_AUDIT.md`: 37 tests pass; manifest valid; Docker config OK; Langfuse/live LLM remain unverified; G2–G4 and failure scenarios partial.

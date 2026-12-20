@@ -19,4 +19,4 @@ Source: `docs/autogen.evidence.prompt.md`. Status values: `todo`, `in_progress`,
 | T13 | Allure bridge for Playwright/e2e evidence | T12 | Allure results with real statuses/attachments | Allure 3 generate | done |
 | T14 | Docker Compose local setup + GitHub Actions | T03–T13 | Services start; CI runs tests | docker compose config | done |
 | T15 | Demo script and documentation set | T14 | `scripts/start_demo.sh` validates and runs | end-to-end demo | done |
-| T16 | Final audit vs master prompt | T15 | Coverage matrix; verified vs unverified | audit report | todo |
+| T16 | Final audit vs master prompt | T15 | Coverage matrix; verified vs unverified | audit report | done |
